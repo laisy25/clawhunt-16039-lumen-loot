@@ -51,6 +51,9 @@ PASS  a complete 3-round bot match reaches match_end
 PASS  the bot match reaches round 3
 PASS  the bot match produces banked light
       full match ticks=6120 scores=[35, 25, 22, 33] winner=P1
+PASS  live scene reaches play after the 2 second countdown
+PASS  real W key moves P1 through the live game scene
+PASS  real Space key starts P1's dash cooldown
 PASS  input action exists: p1_left
 PASS  input action exists: p1_right
 PASS  input action exists: p1_up
@@ -76,4 +79,4 @@ PASS  physical W reaches the P1 up action
 PASS  releasing W clears the P1 up action
 PASS  F reaches the laptop P4-left alias
 
-RESULT: 74 passed, 0 failed
+RESULT: 77 passed, 0 failed

@@ -12,7 +12,7 @@
 
 | 检查 | 命令 | 本机结果 |
 | --- | --- | --- |
-| 无头规则与输入检查 | `godot --headless --path . --script res://tests/run_tests.gd` | **74 passed, 0 failed**（退出码 0） |
+| 无头规则与输入检查 | `godot --headless --path . --script res://tests/run_tests.gd` | **77 passed, 0 failed**（退出码 0） |
 | 四机器人完整对局 | `godot --headless --path . --script res://tests/run_autoplay.gd` | seed 20261229，**6,120 ticks / 102.0 s**，`MATCH_COMPLETE`，比分 35 / 25 / 22 / 33 |
 | 同种子、同输入重放 | 包含在 `run_tests.gd` | 900 ticks 后状态摘要完全相同 |
 | 真实窗口截图 | `godot --path . --script res://tests/capture_screens.gd` | 4 张 1280×720：标题、倒计时、游玩中、结算 |
@@ -20,7 +20,7 @@
 
 原始输出保存在 [`tests/test-output.txt`](tests/test-output.txt)、[`tests/autoplay-output.txt`](tests/autoplay-output.txt) 与 [`tests/autoplay-result.json`](tests/autoplay-result.json)。截图是真实窗口渲染出的画面，不是手工绘制的效果图。
 
-已验证的测试面包括：边界与移动、拾取与入账、两枚携带上限、普通/金色灯芯计分、冲刺命中与掉落锁定、光束命中与眩晕、三回合时序、Gold Rush 最后 10 秒双倍、平分时依次比较入账数量/眩晕次数/座位号、刷新节奏与场上上限、固定种子重放、整场对局和物理键位映射。
+已验证的测试面包括：边界与移动、拾取与入账、两枚携带上限、普通/金色灯芯计分、冲刺命中与掉落锁定、光束命中与眩晕、三回合时序、Gold Rush 最后 10 秒双倍、平分时依次比较入账数量/眩晕次数/座位号、刷新节奏与场上上限、固定种子重放、整场对局、物理键位映射，以及真实场景中的 W 移动和 Space 冲刺。
 
 ## 玩法
 
@@ -85,10 +85,10 @@ core.gd                       纯规则层：状态机、移动、拾取、得�
 bots.gd                       确定性演示机器人
 input_setup.gd                物理键位 → InputMap 动作映射
 main.gd                       标题/游玩/暂停/结算界面，全部代码绘制
-tests/run_tests.gd            74 项无头检查
+tests/run_tests.gd            77 项无头检查
 tests/run_autoplay.gd         四机器人整场对局与摘要输出
 tests/capture_screens.gd      真实窗口截图
-tests/test-output.txt         本次 74 项检查的原始输出
+tests/test-output.txt         本次 77 项检查的原始输出
 tests/autoplay-output.txt     本次完整对局输出
 tests/autoplay-result.json    本次完整对局的机器可读结果
 screenshots/                  4 张 1280×720 实机截图

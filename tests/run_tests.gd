@@ -49,6 +49,7 @@ func _run() -> void:
 	_test_spawn_rules()
 	_test_deterministic_replay()
 	_test_full_bot_match()
+	await _test_ui_input()
 	await _test_input_actions()
 	print("")
 	print("RESULT: %d passed, %d failed" % [passed, failed])
@@ -283,6 +284,61 @@ func _test_full_bot_match() -> void:
 		str(core.total_score()),
 		core.winner_seat() + 1,
 	])
+
+
+func _test_ui_input() -> void:
+	var main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	main.set_process(false)
+
+	# Warm the synthetic event path after the headless SceneTree gains focus.
+	var warm := InputEventKey.new()
+	warm.physical_keycode = KEY_0
+	warm.pressed = true
+	Input.parse_input_event(warm)
+	await process_frame
+	var warm_up := InputEventKey.new()
+	warm_up.physical_keycode = KEY_0
+	warm_up.pressed = false
+	Input.parse_input_event(warm_up)
+	await process_frame
+
+	main.start_match(20261229, 1)
+	main.debug_fast_forward(2.2, false)
+	_check(main.core.phase == "playing", "live scene reaches play after the 2 second countdown")
+	var start_y: float = main.core.actors[0].pos.y
+	var w_down := InputEventKey.new()
+	w_down.physical_keycode = KEY_W
+	w_down.pressed = true
+	Input.parse_input_event(w_down)
+	await process_frame
+	main.debug_fast_forward(0.25, false)
+	_check(
+		main.core.actors[0].pos.y < start_y - 20.0,
+		"real W key moves P1 through the live game scene"
+	)
+	var w_up := InputEventKey.new()
+	w_up.physical_keycode = KEY_W
+	w_up.pressed = false
+	Input.parse_input_event(w_up)
+	await process_frame
+
+	var dash_down := InputEventKey.new()
+	dash_down.physical_keycode = KEY_SPACE
+	dash_down.pressed = true
+	Input.parse_input_event(dash_down)
+	await process_frame
+	main.debug_fast_forward(0.04, false)
+	_check(main.core.actors[0].dash_cd > 0.0, "real Space key starts P1's dash cooldown")
+	var dash_up := InputEventKey.new()
+	dash_up.physical_keycode = KEY_SPACE
+	dash_up.pressed = false
+	Input.parse_input_event(dash_up)
+	await process_frame
+
+	main.queue_free()
+	await process_frame
 
 
 func _test_input_actions() -> void:
