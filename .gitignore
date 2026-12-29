@@ -1,0 +1,7 @@
+# Godot editor/import cache
+.godot/
+*.translation
+
+# Local run artifacts
+*.log
+test-stderr.txt

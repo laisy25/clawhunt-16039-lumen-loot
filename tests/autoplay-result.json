@@ -1,0 +1,48 @@
+{
+  "deposits": [
+    24,
+    17,
+    16,
+    23
+  ],
+  "description": "Deterministic 4-bot match used as the playability smoke test.",
+  "engine": "Godot 4.8-stable",
+  "match_complete": true,
+  "round_points": [
+    [
+      10,
+      5,
+      7,
+      6
+    ],
+    [
+      11,
+      7,
+      8,
+      12
+    ],
+    [
+      14,
+      13,
+      7,
+      15
+    ]
+  ],
+  "scores": [
+    35,
+    25,
+    22,
+    33
+  ],
+  "seconds": 102.0,
+  "seed": 20261229,
+  "state_digest": "e8f2ee533159474f8dc10d2b8f122339f98e24ca299e7e49517aa31b68b687de",
+  "stuns": [
+    40,
+    46,
+    49,
+    46
+  ],
+  "ticks": 6120,
+  "winner_seat": 1
+}

@@ -1,0 +1,79 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS  match starts in 2 second countdown
+PASS  match starts on round 1
+PASS  four seats are allocated
+PASS  human/AI seats follow the selected count
+PASS  no sparks exist before play
+PASS  round starts with 30 seconds
+PASS  players start on their own dock
+PASS  held movement advances the actor at 60 Hz
+PASS  horizontal input does not drift vertically
+PASS  movement is clamped inside the arena
+PASS  right edge stops exactly at the movement bound
+PASS  a player with a free hand picks up a spark
+PASS  a picked-up spark is removed from the field
+PASS  banking clears carried sparks
+PASS  banking one normal spark awards one point
+PASS  round history records the banked point
+PASS  only the owner's dock accepts a deposit
+PASS  carrying is capped at two sparks
+PASS  a third spark stays on the field when both hands are full
+PASS  carried values are banked together (1 + 2)
+PASS  deposit count tracks sparks, not points
+PASS  a dash hit stuns the target
+PASS  a dash hit knocks one carried spark loose
+PASS  a dash starts its cooldown
+PASS  the knocked spark is placed on the field
+PASS  the dropped spark is briefly locked to the victim
+PASS  the dropped spark keeps its value
+PASS  the rotating beam stuns a player in its lane
+PASS  beam contact is counted as a stun
+PASS  a beam hit knocks one carried spark loose
+PASS  countdown ends after exactly 2 seconds
+PASS  round 1 ends after 30 playing seconds
+PASS  round 2 countdown begins after the break
+PASS  three rounds plus breaks complete the match
+PASS  gold rush doubles a 2-point deposit inside the final 10s
+PASS  the doubled amount is recorded in round 3 history
+PASS  equal scores are broken by more banked sparks
+PASS  equal score and deposits are broken by fewer stuns
+PASS  a still-tied order falls back to the lower seat number
+PASS  the first scheduled spark is generated
+PASS  the first spark is a normal 1-point spark
+PASS  five scheduled sparks are generated in the sample window
+PASS  warm glow spawns exactly one gilded spark in the first five
+PASS  the field never exceeds eight scheduled sparks
+PASS  spawn generation respects the field cap
+PASS  same seed + same inputs produce identical state after 900 ticks
+PASS  replay scores match
+PASS  a complete 3-round bot match reaches match_end
+PASS  the bot match reaches round 3
+PASS  the bot match produces banked light
+      full match ticks=6120 scores=[35, 25, 22, 33] winner=P1
+PASS  input action exists: p1_left
+PASS  input action exists: p1_right
+PASS  input action exists: p1_up
+PASS  input action exists: p1_down
+PASS  input action exists: p1_dash
+PASS  input action exists: p2_left
+PASS  input action exists: p2_right
+PASS  input action exists: p2_up
+PASS  input action exists: p2_down
+PASS  input action exists: p2_dash
+PASS  input action exists: p3_left
+PASS  input action exists: p3_right
+PASS  input action exists: p3_up
+PASS  input action exists: p3_down
+PASS  input action exists: p3_dash
+PASS  input action exists: p4_left
+PASS  input action exists: p4_right
+PASS  input action exists: p4_up
+PASS  input action exists: p4_down
+PASS  input action exists: p4_dash
+PASS  P4 has a numpad and laptop key binding
+PASS  physical W reaches the P1 up action
+PASS  releasing W clears the P1 up action
+PASS  F reaches the laptop P4-left alias
+
+RESULT: 74 passed, 0 failed

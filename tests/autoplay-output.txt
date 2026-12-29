@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+AUTOPLAY seed=20261229 ticks=6120 seconds=102.000 complete=true winner=P1 scores=[35, 25, 22, 33]
+AUTOPLAY_RESULT: MATCH_COMPLETE
